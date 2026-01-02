@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Romi</title>
+
+		<!-- Webapp Config -->
+		<meta name="viewport" content="width=device-width, user-scalable=no" />
+		<link rel="apple-touch-icon" href="./images/icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Romi" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<!-- FONT -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<main x-data="app">
+			<div style="grid-area: other"></div>
+
+			<div class="explanation">
+				<img
+					style="transform: rotate(180deg)"
+					src="./images/arrow.svg"
+				/>
+				<span>Esstisch</span>
+			</div>
+
+			<div class="player player0">
+				<img class="avatarImage" src="./images/Resel.png" alt="Resel" />
+				<span class="nameLabel">Resel</span>
+			</div>
+
+			<template x-for="player in playersSorted">
+				<template x-if="player.active">
+					<div class="player" :class="{ 'loading': isMixing }">
+						<img
+							class="avatarImage"
+							:src="'./images/' + player.name + '.png'"
+							:alt="player.name"
+						/>
+						<span class="nameLabel" x-text="player.name"></span>
+					</div>
+				</template>
+			</template>
+
+			<div id="table">
+				<img class="cards" src="./images/cards.png" alt="Karten" />
+
+				<h1>Romi</h1>
+				Liebe Omi, damit es beim nächsten Rommé-Spielen keinen Streit
+				wegen der abgeworfenen Karten aufgrund der Sitzpositionen gibt,
+				bekommst du hiermit ein einfaches Werkzeug zum zufälligen
+				Zuweisen der Sitzplätze. Neben den Stammspielenden hast du auch
+				die Möglichkeit, bis zu zwei weitere Gäste hinzuzufügen.
+
+				<h2>Wer spielt mit dir?</h2>
+				<h3>(Tippen zum Hinzufügen/Entfernen)</h3>
+
+				<div class="playerListItems">
+					<template x-for="player in players">
+						<span
+							@click="player.active = !player.active"
+							class="playerListItem"
+							:class="{ 'active': !player.active }"
+							x-text="player.name"
+						></span>
+					</template>
+				</div>
+
+				<button id="mix" @click="mix()">Plätze zuweisen</button>
+			</div>
+		</main>
+
+		<script src="//unpkg.com/alpinejs" defer></script>
+		<script src="./script.js"></script>
+	</body>
+</html>
